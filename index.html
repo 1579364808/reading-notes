@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>深读笔记 · 私人书架 — 把书读薄，把思考留厚</title>
+<meta name="description" content="深读笔记：一本一本读，一章一章写。《人性的逻辑》与《Build the Life You Want》两部深度读书笔记——逐章精读、原创图解、概念模型、金句录，一页读懂，可下载 PDF。">
+<meta property="og:title" content="深读笔记 · 私人书架">
+<meta property="og:description" content="把书读薄，把思考留厚。——逐章精读 · 原创图解 · 金句录">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://1579364808.github.io/reading-notes/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='9' fill='%23a63b2c'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23f8f2e6' font-family='serif' font-weight='900'%3E%E8%AF%BB%3C/text%3E%3C/svg%3E">
+<style>
+/* ============================================================
+   深读笔记 · 私人书架 — 站点入口
+   墨 · 朱 · 纸 —— 与各书笔记同一套视觉语言
+   ============================================================ */
+:root{
+  --paper:#f4eee1;
+  --paper-2:#efe6d4;
+  --paper-3:#faf6ec;
+  --ink:#1e1b17;
+  --ink-2:#3c362e;
+  --muted:#7d7465;
+  --line:#d9cdb6;
+  --line-soft:#e6ddca;
+  --accent:#a63b2c;
+  --accent-dark:#8a2e21;
+  --accent-2:#a67c33;
+  --teal:#2f5b55;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+  --sans:"Noto Sans SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:1.8;letter-spacing:.01em;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+/* paper grain */
+body::after{
+  content:"";position:fixed;inset:0;z-index:100;pointer-events:none;opacity:.55;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.36 0 0 0 0 0.28 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+::selection{background:rgba(166,59,44,.18)}
+a{color:inherit}
+
+/* ---------- masthead ---------- */
+.masthead{
+  position:relative;overflow:hidden;border-bottom:1px solid var(--line);
+  background:
+    radial-gradient(900px 560px at 85% 18%,rgba(166,59,44,.09),transparent 62%),
+    linear-gradient(160deg,#f8f3e8 0%,#f2ead9 55%,#ece1cc 100%);
+}
+.mast-watermark{
+  position:absolute;right:-3%;bottom:-22%;font-size:clamp(16rem,34vw,34rem);font-weight:900;line-height:1;
+  color:rgba(30,27,23,.035);pointer-events:none;user-select:none;
+}
+.masthead-inner{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:36px 40px 78px}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:86px}
+.brand{display:flex;align-items:center;gap:13px;text-decoration:none}
+.seal-mark{
+  width:42px;height:42px;flex:none;border-radius:5px;background:var(--accent);color:#f7f1e4;
+  display:grid;place-items:center;font-weight:900;font-size:1.2rem;line-height:1;
+  transform:rotate(-3deg);box-shadow:0 4px 14px rgba(166,59,44,.28);
+}
+.brand-name{display:block;font-weight:800;font-size:1.06rem;letter-spacing:.24em;line-height:1.25}
+.brand-sub{display:block;margin-top:3px;font-family:var(--sans);font-size:.58rem;letter-spacing:.24em;color:var(--muted)}
+.top-link{
+  font-family:var(--sans);font-size:.7rem;letter-spacing:.24em;text-decoration:none;color:var(--muted);
+  padding-bottom:3px;border-bottom:1px solid var(--line);transition:.2s;
+}
+.top-link:hover{color:var(--accent);border-color:var(--accent)}
+.mast-kicker{display:flex;align-items:center;gap:14px;font-family:var(--sans);font-size:.68rem;letter-spacing:.3em;color:var(--accent);white-space:nowrap}
+.mast-kicker i{display:block;width:44px;height:1px;background:var(--accent);flex:none}
+.mast-title{margin:26px 0 0;font-size:clamp(2.15rem,5vw,3.7rem);font-weight:900;letter-spacing:.06em;line-height:1.28}
+.mast-title span{display:inline-block}
+.mast-lede{margin:28px 0 0;max-width:640px;font-size:1.06rem;line-height:2.1;color:var(--ink-2);letter-spacing:.03em}
+.mast-stats{display:flex;max-width:640px;margin-top:44px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ms{flex:1;padding:16px 8px 15px 0}
+.ms + .ms{padding-left:18px;border-left:1px solid var(--line)}
+.ms b{display:block;font-size:1.72rem;font-weight:800;line-height:1.2;color:var(--accent);letter-spacing:.02em}
+.ms span{display:block;margin-top:4px;font-family:var(--sans);font-size:.66rem;letter-spacing:.06em;color:var(--muted);white-space:nowrap}
+.mast-scroll{
+  display:inline-flex;align-items:center;gap:12px;margin-top:44px;text-decoration:none;color:var(--ink-2);
+  font-family:var(--sans);font-size:.78rem;letter-spacing:.28em;width:fit-content;transition:color .2s;
+}
+.mast-scroll i{
+  display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;
+  border:1px solid var(--ink-2);font-style:normal;font-size:.85rem;letter-spacing:0;transition:.25s;
+}
+.mast-scroll:hover{color:var(--accent)}
+.mast-scroll:hover i{border-color:var(--accent);transform:translateY(3px)}
+
+/* ---------- shelf ---------- */
+.shelf{max-width:1120px;margin:0 auto;padding:66px 40px 92px}
+.sec-head{display:flex;align-items:center;gap:16px;margin-bottom:34px}
+.sec-cn{font-weight:800;font-size:1.06rem;letter-spacing:.32em}
+.sec-line{flex:none;width:44px;height:1px;background:var(--accent)}
+.sec-en{font-family:var(--sans);font-size:.64rem;letter-spacing:.3em;color:var(--muted)}
+.sec-note{margin-left:auto;font-family:var(--sans);font-size:.66rem;letter-spacing:.2em;color:var(--muted)}
+.shelf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;align-items:stretch}
+
+/* ---------- book card ---------- */
+.book-card{
+  --bk:#a63b2c;--bk-soft:rgba(166,59,44,.10);
+  position:relative;display:flex;flex-direction:column;overflow:hidden;
+  background:var(--paper-3);border:1px solid var(--line);border-radius:10px;
+  box-shadow:0 10px 30px rgba(30,27,23,.06);
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.book-card[data-tone="teal"]{--bk:#2f5b55;--bk-soft:rgba(47,91,85,.12)}
+.book-card:hover{transform:translateY(-4px);box-shadow:0 22px 46px rgba(30,27,23,.13)}
+.book-cover{
+  position:relative;display:block;height:268px;overflow:hidden;text-decoration:none;color:inherit;
+  border-bottom:1px solid var(--line);
+  background:
+    radial-gradient(520px 300px at 84% 30%,var(--bk-soft),transparent 66%),
+    linear-gradient(160deg,#f8f3e8 0%,#f2ead9 55%,#ece1cc 100%);
+}
+.bc-watermark{
+  position:absolute;left:-6px;top:50%;transform:translateY(-46%);
+  font-size:214px;font-weight:900;line-height:1;color:rgba(30,27,23,.045);
+  pointer-events:none;user-select:none;transition:transform .35s ease;
+}
+.book-card:hover .bc-watermark{transform:translateY(-50%)}
+.bc-kicker{
+  position:absolute;left:30px;top:28px;display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--sans);font-size:.63rem;font-weight:600;letter-spacing:.24em;color:var(--bk);white-space:nowrap;
+}
+.bc-kicker::before{content:"";display:block;width:22px;height:1px;background:var(--bk)}
+.bc-right{position:absolute;top:26px;bottom:26px;right:40px;display:flex;align-items:flex-start;gap:16px}
+.bc-author{
+  writing-mode:vertical-rl;margin-top:2px;font-size:.72rem;letter-spacing:.18em;line-height:1.4;
+  color:var(--ink-2);padding-top:10px;border-top:2px solid var(--bk);white-space:nowrap;
+}
+.bc-title{
+  writing-mode:vertical-rl;text-orientation:upright;
+  font-weight:900;font-size:2.35rem;letter-spacing:.15em;line-height:1.12;color:var(--ink);
+  white-space:nowrap;transition:color .25s;
+}
+.bc-title.long{font-size:1.22rem;letter-spacing:.18em}
+.book-card:hover .bc-title{color:var(--bk)}
+.bc-seal{
+  position:absolute;left:30px;bottom:26px;width:44px;height:58px;background:var(--bk);color:#f8f2e6;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:4px;
+  font-weight:900;font-size:1.08rem;line-height:1.16;border:1.5px solid #f8f2e6;
+  outline:1px solid var(--bk);outline-offset:2px;transform:rotate(-2.5deg);
+  box-shadow:0 2px 0 rgba(60,30,20,.14);
+}
+.bc-seal span{display:block}
+
+.book-body{display:flex;flex-direction:column;flex:1;padding:26px 30px 30px}
+.book-name{margin:0;font-size:1.5rem;font-weight:900;letter-spacing:.08em;line-height:1.3}
+.book-meta{margin:7px 0 0;font-family:var(--sans);font-size:.69rem;letter-spacing:.07em;color:var(--muted)}
+.book-lede{margin:15px 0 0;font-size:.97rem;line-height:2;color:var(--ink-2)}
+.book-toc{display:flex;flex-wrap:wrap;gap:6px;margin-top:15px}
+.book-toc span{
+  font-family:var(--sans);font-size:.65rem;letter-spacing:.05em;color:var(--ink-2);
+  border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:rgba(255,255,255,.32);white-space:nowrap;
+}
+.book-stats{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 0;margin-top:18px;padding-top:15px;
+  border-top:1px dashed var(--line);
+  font-family:var(--sans);font-size:.71rem;letter-spacing:.04em;color:var(--muted);
+}
+.book-stats span{white-space:nowrap}
+.book-stats b{font-family:var(--serif);font-size:1rem;font-weight:800;color:var(--bk);margin-right:3px}
+.book-stats i{font-style:normal;margin:0 9px;color:var(--line)}
+.book-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:auto;padding-top:22px}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;padding:9px 20px;border-radius:999px;text-decoration:none;
+  font-family:var(--sans);font-size:.77rem;letter-spacing:.14em;line-height:1.5;
+  border:1px solid transparent;transition:.2s;white-space:nowrap;
+}
+.btn i{font-style:normal;font-size:.85rem;letter-spacing:0;transition:transform .2s}
+.btn-primary{background:var(--bk);border-color:var(--bk);color:#f8f2e6}
+.btn-primary:hover{filter:brightness(1.09)}
+.btn-primary:hover i{transform:translateX(3px)}
+.btn-ghost{color:var(--ink-2);border-color:var(--line);background:rgba(255,255,255,.32)}
+.btn-ghost b{font-size:.58rem;letter-spacing:.08em;font-weight:700;background:var(--bk);color:#f8f2e6;padding:2px 6px;border-radius:3px}
+.btn-ghost:hover{border-color:var(--bk);color:var(--bk)}
+
+/* ---------- footer ---------- */
+.site-foot{
+  padding:66px 24px 60px;text-align:center;border-top:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(166,124,51,.05),transparent);
+}
+.foot-seal{
+  width:46px;height:46px;margin:0 auto 18px;background:var(--accent);color:#f7f1e4;
+  display:grid;place-items:center;border-radius:4px;font-weight:900;font-size:1.1rem;transform:rotate(-3deg);
+}
+.site-foot p{margin:4px 0;font-size:.95rem}
+.site-foot p:first-of-type{font-weight:700;letter-spacing:.14em}
+.foot-sub{font-family:var(--sans);font-size:.7rem !important;color:var(--muted);letter-spacing:.08em}
+
+/* ---------- entrance ---------- */
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.mast-kicker,.mast-title,.mast-lede,.mast-stats,.mast-scroll{animation:rise .7s ease backwards}
+.mast-kicker{animation-delay:.02s}
+.mast-title{animation-delay:.06s}
+.mast-lede{animation-delay:.14s}
+.mast-stats{animation-delay:.22s}
+.mast-scroll{animation-delay:.3s}
+.book-card{animation:rise .7s ease backwards}
+.book-card:nth-child(1){animation-delay:.16s}
+.book-card:nth-child(2){animation-delay:.26s}
+
+/* ---------- responsive ---------- */
+@media (max-width:960px){
+  .shelf-grid{grid-template-columns:1fr;gap:26px}
+  .masthead-inner{padding:30px 28px 60px}
+  .topbar{margin-bottom:60px}
+  .shelf{padding:52px 28px 72px}
+}
+@media (max-width:720px){
+  body{font-size:16px}
+  .masthead-inner{padding:24px 22px 48px}
+  .topbar{margin-bottom:48px}
+  .brand-name{font-size:.98rem}
+  .mast-title{font-size:clamp(1.9rem,8.4vw,2.6rem)}
+  .mast-lede{font-size:1rem;margin-top:20px}
+  .mast-stats{margin-top:32px}
+  .ms{padding:12px 6px 11px 0}
+  .ms + .ms{padding-left:10px}
+  .ms b{font-size:1.35rem}
+  .ms span{font-size:.57rem;letter-spacing:0}
+  .mast-scroll{margin-top:32px}
+  .mast-watermark{right:-14%;bottom:-10%;font-size:64vw}
+  .shelf{padding:44px 18px 60px}
+  .sec-note{display:none}
+  .book-cover{height:240px}
+  .bc-right{right:30px;top:22px;bottom:22px;gap:13px}
+  .bc-title{font-size:2.05rem;letter-spacing:.13em}
+  .bc-title.long{font-size:1.1rem;letter-spacing:.18em}
+  .bc-kicker{left:22px;top:24px}
+  .bc-watermark{font-size:190px}
+  .bc-seal{left:22px;bottom:22px;width:40px;height:54px;font-size:1rem}
+  .bc-author{font-size:.67rem;letter-spacing:.15em}
+  .book-body{padding:22px 20px 24px}
+  .book-name{font-size:1.34rem}
+  .book-stats{gap:4px 14px}
+  .book-stats i{display:none}
+  .book-actions .btn{flex:1;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="mast-watermark" aria-hidden="true">读</div>
+  <div class="masthead-inner">
+    <div class="topbar">
+      <a class="brand" href="index.html">
+        <span class="seal-mark">读</span>
+        <span>
+          <span class="brand-name">深读笔记</span>
+          <span class="brand-sub">DEEP READING NOTES · 私人书架</span>
+        </span>
+      </a>
+      <a class="top-link" href="#shelf">藏书 ↓</a>
+    </div>
+    <div class="mast-kicker"><span>深度读书笔记</span><i></i><span>DEEP READING NOTES</span></div>
+    <h1 class="mast-title"><span>把书读薄，</span><span>把思考留厚。</span></h1>
+    <p class="mast-lede">一本一本读，一章一章写。每本书都被拆成原创图解、概念模型、核心要点与金句，排成一页可以离线打开的长卷，也可以下载 PDF 慢慢翻。</p>
+    <div class="mast-stats">
+      <div class="ms"><b>2</b><span>部 · 藏书</span></div>
+      <div class="ms"><b>16</b><span>章 · 逐章精读</span></div>
+      <div class="ms"><b>74</b><span>幅 · 原创图解</span></div>
+      <div class="ms"><b>116</b><span>句 · 原书金句</span></div>
+    </div>
+    <a class="mast-scroll" href="#shelf"><span>逛书架</span><i>↓</i></a>
+  </div>
+</header>
+
+<main class="shelf" id="shelf">
+  <div class="sec-head">
+    <span class="sec-cn">藏书</span>
+    <span class="sec-line"></span>
+    <span class="sec-en">THE SHELF</span>
+    <span class="sec-note">共 2 部</span>
+  </div>
+
+  <div class="shelf-grid">
+
+    <article class="book-card" data-tone="red">
+      <a class="book-cover" href="renxing-de-luoji.html" aria-label="打开《人性的逻辑》深度读书笔记">
+        <span class="bc-watermark" aria-hidden="true">性</span>
+        <span class="bc-kicker">深度读书笔记 · 中文原创</span>
+        <span class="bc-seal" aria-hidden="true"><span>人</span><span>性</span></span>
+        <span class="bc-right">
+          <span class="bc-author">荣先恒 著</span>
+          <span class="bc-title">人性的逻辑</span>
+        </span>
+      </a>
+      <div class="book-body">
+        <h2 class="book-name">人性的逻辑</h2>
+        <p class="book-meta">荣先恒 著 · 花山文艺出版社 · 2023</p>
+        <p class="book-lede">把“人性”拆开来看：从本能、欲望到理智自控，从天赋、环境到自控力——一部关于人性定义、三重决定与七大效应的系统性阅读笔记。</p>
+        <div class="book-toc"><span>全书导读</span><span>导论</span><span>第 1–8 章</span><span>融会贯通</span><span>金句录</span></div>
+        <div class="book-stats">
+          <span><b>8</b>章精读</span><i>·</i>
+          <span><b>35</b>幅原创图解</span><i>·</i>
+          <span><b>5.4</b>万字</span><i>·</i>
+          <span><b>57</b>句金句</span>
+        </div>
+        <div class="book-actions">
+          <a class="btn btn-primary" href="renxing-de-luoji.html">开始阅读 <i>→</i></a>
+          <a class="btn btn-ghost" href="renxing-de-luoji.pdf" download><b>PDF</b> 下载 <i>↓</i></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="book-card" data-tone="teal">
+      <a class="book-cover" href="build-the-life-you-want.html" aria-label="打开《Build the Life You Want》深度读书笔记">
+        <span class="bc-watermark" aria-hidden="true">福</span>
+        <span class="bc-kicker">深度读书笔记 · 英文原版</span>
+        <span class="bc-seal" aria-hidden="true"><span>幸</span><span>福</span></span>
+        <span class="bc-right">
+          <span class="bc-author">布鲁克斯 · 温弗瑞 著</span>
+          <span class="bc-title long">构筑你想要的人生</span>
+        </span>
+      </a>
+      <div class="book-body">
+        <h2 class="book-name">构筑你想要的人生</h2>
+        <p class="book-meta">Arthur C. Brooks &amp; Oprah Winfrey 著 · 2023</p>
+        <p class="book-lede">幸福不是目标，不幸不是敌人。阿瑟·C. 布鲁克斯与奥普拉·温弗瑞，用心理学、神经科学与真实故事，讲清「变得更幸福」的三步练习与四大支柱。</p>
+        <div class="book-toc"><span>全书导读</span><span>导论</span><span>第 1–8 章</span><span>结论</span><span>融会贯通</span><span>金句录</span></div>
+        <div class="book-stats">
+          <span><b>8</b>章精读</span><i>·</i>
+          <span><b>39</b>幅原创图解</span><i>·</i>
+          <span><b>5.4</b>万字</span><i>·</i>
+          <span><b>59</b>句金句</span>
+        </div>
+        <div class="book-actions">
+          <a class="btn btn-primary" href="build-the-life-you-want.html">开始阅读 <i>→</i></a>
+          <a class="btn btn-ghost" href="build-the-life-you-want.pdf" download><b>PDF</b> 下载 <i>↓</i></a>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-seal">读</div>
+  <p>深读笔记 · 私人书架</p>
+  <p class="foot-sub">笔记为原创整理、解读与图解；书中摘引均为短句，原书版权归作者与出版方所有。</p>
+  <p class="foot-sub">© 2026 MelodyOfTears · 由 GitHub Pages 托管</p>
+</footer>
+
+</body>
+</html>
